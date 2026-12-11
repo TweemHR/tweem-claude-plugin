@@ -73,9 +73,11 @@ declaration. It runs no local code, hooks or scripts on your machine.
   Tweem. Claude sends the requests you make, and the data needed to answer
   them, to this server; the server returns data from your Tweem company.
 - **Sign-in**: OAuth 2.1 with PKCE against Tweem's identity server
-  (`https://id.tweem.com/auth/realms/worktime`), using dynamic client
-  registration. The plugin requests only the `mcp:tools` scope. No passwords
-  or tokens are stored in this repository or in the plugin.
+  (`https://id.tweem.com/auth/realms/worktime`), with the public client
+  `tweem-claude-plugin` (no client secret). Claude Code receives the sign-in on
+  `http://localhost:47823/callback`, so that port must be free while you sign
+  in. The plugin requests only the `mcp:tools` scope. No passwords or tokens
+  are stored in this repository or in the plugin.
 - **Writes**: actions that change data (clocking in, leave requests, approvals,
   task status, employee records, planning) happen only when you ask for them.
   Planning is previewed before it is applied, and every result is reported from
