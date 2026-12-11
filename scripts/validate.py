@@ -10,6 +10,7 @@ schema and the plugin directory rules.
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -52,6 +53,18 @@ def linked_shared(skill_md: Path) -> set[str]:
         if target.startswith("references/") and (SHARED / target.split("/", 1)[1]).exists():
             names.add(target.split("/", 1)[1])
     return names
+
+
+def repo_files() -> list[Path]:
+    """Files that would be committed: tracked or untracked but not ignored."""
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+            cwd=ROOT, capture_output=True, check=True,
+        ).stdout.decode("utf-8")
+        return [ROOT / name for name in out.split("\0") if name and (ROOT / name).exists()]
+    except (OSError, subprocess.CalledProcessError):
+        return [p for p in ROOT.rglob("*") if ".git" not in p.relative_to(ROOT).parts]
 
 
 def sync() -> None:
@@ -105,10 +118,8 @@ def check() -> None:
             if not copy.is_file() or copy.read_bytes() != (SHARED / name).read_bytes():
                 fail(f"{copy}: out of sync with references/{name} (run with --sync)")
 
-    for path in ROOT.rglob("*"):
-        if ".git" in path.parts:
-            continue
-        if path.name in FORBIDDEN_NAMES:
+    for path in repo_files():
+        if path.name in FORBIDDEN_NAMES or FORBIDDEN_NAMES & set(path.relative_to(ROOT).parts):
             fail(f"{path}: system file must not be committed")
         if path.is_file() and path.suffix not in {".png", ".svg"} and path.stat().st_size > 256 * 1024:
             fail(f"{path}: larger than 256 KiB")
