@@ -1,0 +1,17 @@
+{
+  "name": "tweem",
+  "owner": {
+    "name": "Tweem by vBote",
+    "url": "https://www.tweem.com/"
+  },
+  "metadata": {
+    "description": "Tweem plugins for Claude"
+  },
+  "plugins": [
+    {
+      "name": "tweem",
+      "source": "./",
+      "description": "Everyday HR in Tweem, just by asking: hours, absences and expenses, leave and clock-in, approvals, request follow-up, onboarding and team planning."
+    }
+  ]
+}
