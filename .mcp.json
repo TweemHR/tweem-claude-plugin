@@ -4,6 +4,8 @@
       "type": "http",
       "url": "https://mcp.tweem.com/mcp",
       "oauth": {
+        "clientId": "tweem-claude-plugin",
+        "callbackPort": 47823,
         "scopes": "mcp:tools"
       }
     }
