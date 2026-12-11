@@ -1,0 +1,30 @@
+{
+  "name": "tweem",
+  "displayName": "Tweem",
+  "version": "1.0.0",
+  "description": "Everyday HR in Tweem, just by asking: hours, absences and expenses, leave and clock-in, approvals, request follow-up, onboarding and team planning, connected to your Tweem account.",
+  "author": {
+    "name": "Tweem by vBote",
+    "url": "https://www.tweem.com/"
+  },
+  "homepage": "https://www.tweem.com/",
+  "repository": "https://github.com/TweemHR/tweem-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "tweem",
+    "hr",
+    "human-resources",
+    "time-tracking",
+    "leave",
+    "expenses",
+    "planning",
+    "rrhh",
+    "fichaje",
+    "vacaciones"
+  ],
+  "icon": "./assets/tweem-icon.png",
+  "documentationUrl": "https://github.com/TweemHR/tweem-claude-plugin#readme",
+  "supportUrl": "https://www.tweem.com/be/tweem-contact",
+  "privacyPolicyUrl": "https://www.tweem.com/be/legal/privacy-policy",
+  "termsOfServiceUrl": "https://www.tweem.com/be/legal/website-usage-policy"
+}
