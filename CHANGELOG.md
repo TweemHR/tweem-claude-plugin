@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2026-12-12
+
+- Final support, privacy policy and terms of service URLs on tweem.com.
+- README: how the Claude apps and Claude Code sign in, and the 10-day session.
+- Removed `docs/review-cases.md`, written for the ChatGPT review; the Claude
+  directory review uses its own submission material.
+
 ## 1.0.0 — 2026-12-11
 
 First Claude plugin, ported from the Tweem ChatGPT plugin 1.2.0

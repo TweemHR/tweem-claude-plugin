@@ -73,11 +73,13 @@ declaration. It runs no local code, hooks or scripts on your machine.
   Tweem. Claude sends the requests you make, and the data needed to answer
   them, to this server; the server returns data from your Tweem company.
 - **Sign-in**: OAuth 2.1 with PKCE against Tweem's identity server
-  (`https://id.tweem.com/auth/realms/worktime`), with the public client
-  `tweem-claude-plugin` (no client secret). Claude Code receives the sign-in on
+  (`https://id.tweem.com/auth/realms/worktime`). The Claude apps use the Tweem
+  connector from the Claude directory. Claude Code uses the public client
+  `tweem-claude-plugin` (no client secret) and receives the sign-in on
   `http://localhost:47823/callback`, so that port must be free while you sign
-  in. The plugin requests only the `mcp:tools` scope. No passwords or tokens
-  are stored in this repository or in the plugin.
+  in. Claude requests the `mcp:tools` scope plus `offline_access` to stay
+  signed in; a session unused for 10 days asks you to sign in again. No
+  passwords or tokens are stored in this repository or in the plugin.
 - **Writes**: actions that change data (clocking in, leave requests, approvals,
   task status, employee records, planning) happen only when you ask for them.
   Planning is previewed before it is applied, and every result is reported from
@@ -89,12 +91,12 @@ forms, creating or reassigning tasks, creating expense receipts or making
 payments. Claude explains the limit and points you to Tweem instead.
 
 How Tweem processes your data is described in the
-[privacy policy](https://www.tweem.com/be/legal/privacy-policy); terms of use
-are [here](https://www.tweem.com/be/legal/website-usage-policy).
+[privacy policy](https://tweem.com/legal/privacy-policy); terms of use
+are [here](https://tweem.com/legal/website-usage-policy).
 
 ## Support
 
-Contact Tweem at <https://www.tweem.com/be/tweem-contact> or open an issue in
+Contact Tweem at <https://tweem.com/tweem-contact> or open an issue in
 this repository.
 
 ## Development
@@ -111,8 +113,6 @@ this repository.
 
 - Raise `version` in `.claude-plugin/plugin.json` with every release and note
   it in `CHANGELOG.md`.
-- Review cases for testing and directory review are in
-  [docs/review-cases.md](docs/review-cases.md).
 
 The skills are ported from the Tweem ChatGPT plugin (1.2.0) and keep its tool
 contracts; only host-specific packaging, links and skill descriptions changed.
