@@ -38,11 +38,29 @@ results, permission failures and recovery messages.
   JSON uses `12.75`. Format explanations for the user while retaining precision,
   sign, units and currency. Decimal hours are not clock minutes: `8.4166667 h`
   is approximately `8 h 25 min`, not `8 h 42 min`. Keep unknown values unknown.
-- Use only offered contexts and granted actions. Explain missing own-worker
-  context or denied permissions in the user's language and offer the appropriate
-  Tweem Admin/Client route. Administrative read access does not permit personal
-  actions or decisions. Change permissions only through an authorized supported
-  workflow, never to unblock a test.
+- Use only offered contexts and granted actions. Administrative read access does
+  not permit personal actions or decisions. Change permissions only through an
+  authorized supported workflow, never to unblock a test.
+- Each offered context lists `families` with an access level: `0` no access,
+  `1` read only, `2` read and write. Check the family before acting. Do not
+  attempt a write in a family below `2`: say that the user's Tweem profile has
+  read-only (or no) access to that area in this company and that a Tweem
+  administrator of their company can grant it in Tweem Admin. Offer what the
+  current level allows instead.
+- If `my_contexts` and `my_admin_contexts` return no context, or none of the
+  kind the request needs, do not guess IDs, retry other identities or call
+  further tools. Explain in the user's language that their Tweem account has
+  no profile enabled for Claude: the Tweem connector may be disabled for their
+  company, their profile may have no AI access assigned, or they may have
+  signed in with another Tweem account. Ask them to check the account and
+  contact their company's Tweem administrator. When a response includes a
+  `reason`, `message` or suggested action, relay it instead of this generic
+  explanation. A successful connection check does not mean a profile is
+  enabled.
+- If a call with an offered context is denied ("... is not permitted"), read
+  the contexts once more; if the context is gone or the family level is
+  insufficient, explain the limit as above. Never present a denial as an empty
+  result.
 - Read-only requests stay read-only. For mutations follow the owning skill's
   authorization, preview, side-effect and receipt rules. A translated explanation
   neither authorizes a write nor changes its scope. Report errors and uncertain
