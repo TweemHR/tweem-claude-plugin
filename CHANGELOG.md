@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.3 — 2026-12-13
+
+Aligned with the current Tweem ChatGPT plugin (`main` 60fa27a):
+
+- My workday: answer "how much have I worked today?" from `requestedDay`,
+  distinguishing recorded, adjusted, counted and target hours, and treating
+  open workdays as provisional.
+- People management: send requests involving government identity documents
+  to Tweem Administration; `idType` and `idNumber` are no longer updated, and
+  spreadsheet rows with those details stay pending.
+- Work planning: explain new workdays, materialized defaults, assignment
+  effects and `absentEmployeeDays` before applying, and verify stored values
+  afterwards.
+
 ## 1.0.2 — 2026-12-12
 
 - Explain access problems clearly: what the `families` access levels mean
