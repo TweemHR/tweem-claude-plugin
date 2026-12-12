@@ -64,7 +64,10 @@ results, permission failures and recovery messages.
   result.
 - Access requests. When `access.request` is present, tell the user the status
   of their last request (pending, in progress, handled or rejected, with its
-  date) before anything else. When `access.requestable` is `true`, offer to
+  date) before anything else. When `access.requestable` is `false` with
+  `requestableAfter`, say that a new request is possible from that date (shown
+  in the user's time zone) and do not offer one. When `access.requestable` is
+  `true`, offer to
   send an access request to their company's Tweem administrators; never send
   it on your own initiative. Before calling `access_request`, show what will be
   sent: the company and profile from `requestTargets` (its `label`), the area
