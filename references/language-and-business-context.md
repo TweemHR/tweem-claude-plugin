@@ -49,7 +49,8 @@ results, permission failures and recovery messages.
   current level allows instead.
 - If `my_contexts` and `my_admin_contexts` return no context, or none of the
   kind the request needs, do not guess IDs, retry other identities or call
-  further tools. Explain in the user's language that their Tweem account has
+  other tools (only `access_request`, as described below). Explain in the
+  user's language that their Tweem account has
   no profile enabled for Claude: the Tweem connector may be disabled for their
   company, their profile may have no AI access assigned, or they may have
   signed in with another Tweem account. Ask them to check the account and
@@ -61,6 +62,22 @@ results, permission failures and recovery messages.
   the contexts once more; if the context is gone or the family level is
   insufficient, explain the limit as above. Never present a denial as an empty
   result.
+- Access requests. When `access.request` is present, tell the user the status
+  of their last request (pending, in progress, handled or rejected, with its
+  date) before anything else. When `access.requestable` is `true`, offer to
+  send an access request to their company's Tweem administrators; never send
+  it on your own initiative. Before calling `access_request`, show what will be
+  sent: the company and profile from `requestTargets` (its `label`), the area
+  (`family`, or general access if none) and the level (`1` read only, `2` read
+  and write), plus any comment the user wants to add. Call it only after the
+  user explicitly confirms, with the `requestTarget` from `requestTargets` (or
+  the denied context), a new UUID `operationId` reused only to retry the same
+  request. Report the returned `message`: administrators receive a task and the
+  user gets a Tweem message when it is handled. `created: false` means a
+  request is already open; `RATE_LIMITED` means they must wait until the
+  returned date; `REQUESTS_DISABLED` or `NO_ADMIN_AVAILABLE` mean they must
+  contact their administrator directly. A handled request does not guarantee
+  access: check the contexts again.
 - Read-only requests stay read-only. For mutations follow the owning skill's
   authorization, preview, side-effect and receipt rules. A translated explanation
   neither authorizes a write nor changes its scope. Report errors and uncertain

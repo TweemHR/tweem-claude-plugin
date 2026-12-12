@@ -7,6 +7,10 @@
   to tell the user when their account has no context enabled for Claude
   (connector disabled for the company, no AI access assigned or another
   account), pointing them to their company's Tweem administrator.
+- Access requests: when the server marks access as requestable, offer to send
+  a request to the company's Tweem administrators with `access_request`, only
+  after the user confirms what will be sent, and report the status of their
+  last request.
 
 ## 1.0.1 — 2026-12-12
 
