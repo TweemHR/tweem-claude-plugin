@@ -18,4 +18,4 @@ The assigned queue is actionable work: do not filter out a request because its r
 4. Generate a canonical UUID for a new intent. Reuse the UUID and arguments on retries. For uncertainty query `my_approval_operation(contextId, operationId)`; a missing receipt does not prove the decision was not recorded.
 5. Report separately whether the vote was recorded (`decisionRecorded`), the final request status, and whether processing completed (`processed`). A partial vote can leave a request pending; do not describe it as final approval.
 6. If a changed revision causes rejection, read `my_approval_detail` again. Clarify before a new decision when the change may affect the user's intent; use the current revision, never an old or invented one.
-7. `admin_procedure_query` and `admin_procedure_detail` are administrative read-only queries, not approval authority. Do not edit requests or download attachments.
+7. `admin_procedure_query` and `admin_procedure_detail` are administrative read-only queries, not approval authority. Do not edit requests or retrieve attachments.

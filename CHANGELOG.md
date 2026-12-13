@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5 — 2026-12-13
+
+- Directory policy: plugin text no longer contains web addresses, slash
+  commands or download/command wording. The connection guidance now points to
+  the plugin or connector settings; the server address stays in `.mcp.json`
+  and in the repository README.
+
 ## 1.0.4 — 2026-12-13
 
 - Plugin moved to `plugins/tweem/` so the directory submission contains only
