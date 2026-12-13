@@ -2,14 +2,12 @@
 
 ## Tweem connection
 
-These workflows use the tools of the Tweem MCP server (`https://mcp.tweem.com/mcp`)
-that this plugin connects. Tool names in these instructions are the server's
-own names; the host may show them with a prefix, for example
-`mcp__plugin_tweem_tweem__my_contexts`. If no Tweem tool is available, or a
-call reports that authentication is required, ask the user to connect or sign
-in to Tweem (in Claude Code: run `/mcp`, select `tweem` and authenticate; in
-the Claude apps: connect Tweem from the plugin or connector settings). Never
-answer from memory or invent Tweem data while the connection is missing.
+These workflows use the tools of the Tweem connector included with this
+plugin. Tool names in these instructions are the server's own names; the host
+may show them with a prefix. If no Tweem tool is available, or a call reports
+that authentication is required, ask the user to connect Tweem and sign in with
+their Tweem account from the plugin or connector settings. Never answer from
+memory or invent Tweem data while the connection is missing.
 
 Apply these rules to every Tweem workflow, including skill activation, clarifications,
 results, permission failures and recovery messages.
