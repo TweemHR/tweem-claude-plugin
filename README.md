@@ -1,6 +1,6 @@
 # Tweem for Claude
 
-![Tweem](assets/tweem-icon.png)
+![Tweem](plugins/tweem/.claude-plugin/icon.png)
 
 **Everyday HR, just by asking.** This plugin connects Claude to your
 [Tweem](https://www.tweem.com/) account so you can manage people, time and

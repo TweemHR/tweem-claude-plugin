@@ -4,7 +4,7 @@
     python3 scripts/validate.py          # check
     python3 scripts/validate.py --sync   # copy shared references into skills, then check
 
-Complements `claude plugin validate . --strict`, which checks the manifest
+Complements `claude plugin validate plugins/tweem --strict`, which checks the manifest
 schema and the plugin directory rules.
 """
 import json
@@ -15,8 +15,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PLUGIN = ROOT / "plugins" / "tweem"
 SHARED = ROOT / "references"
-SKILLS = ROOT / "skills"
+SKILLS = PLUGIN / "skills"
 EXPECTED_SKILLS = {
     "assigned-approvals", "assigned-tasks", "expense-analysis",
     "hours-and-absences", "my-time-off", "my-workday", "people-management",
@@ -75,18 +76,18 @@ def sync() -> None:
 
 
 def check() -> None:
-    for rel in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".mcp.json"):
+    for rel in ("plugins/tweem/.claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "plugins/tweem/.mcp.json"):
         try:
             json.loads((ROOT / rel).read_text(encoding="utf-8"))
         except Exception as exc:  # noqa: BLE001
             fail(f"{rel}: {exc}")
 
-    manifest = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    manifest = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     icon = manifest.get("icon")
-    if icon and not (ROOT / icon).is_file():
+    if icon and not (PLUGIN / icon).is_file():
         fail(f"plugin.json icon not found: {icon}")
 
-    mcp = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
+    mcp = json.loads((PLUGIN / ".mcp.json").read_text(encoding="utf-8"))
     for name, server in mcp.get("mcpServers", {}).items():
         if server.get("type") != "http" or not str(server.get("url", "")).startswith("https://"):
             fail(f".mcp.json {name}: expected type http and an https url")
@@ -128,8 +129,15 @@ def check() -> None:
     prose = re.sub(r"```.*?```", "", readme.read_text(encoding="utf-8"), flags=re.S)
     if len(prose.split()) < 40:
         fail("README.md: fewer than 40 words outside code blocks")
-    if not (ROOT / "LICENSE").is_file():
-        fail("LICENSE missing")
+    for lic in (ROOT / "LICENSE", PLUGIN / "LICENSE"):
+        if not lic.is_file():
+            fail(f"{lic}: missing")
+    market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+    if market["plugins"][0].get("source") != "./plugins/tweem":
+        fail("marketplace.json: source must be ./plugins/tweem")
+    for path in PLUGIN.rglob("*"):
+        if path.is_file() and path.suffix in {".py", ".sh", ".js", ".ts", ".exe"}:
+            fail(f"{path}: scripts are not allowed inside the plugin folder")
 
 
 if __name__ == "__main__":

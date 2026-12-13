@@ -8,7 +8,7 @@ description: Check your own workday and activities in Tweem, clock in, start or 
 Apply [Language and business context](references/language-and-business-context.md).
 
 1. Call `my_contexts` and reuse the conversation's selected `contextId`. Ask only when several contexts are possible, the user requests a change, or the server invalidates it. The server determines effective permissions.
-2. Read a day with `my_workday_summary` and an ISO date; pass `year` and `month` together for a monthly query. A null `workdayId` means no recorded workday, not a closed workday. `my_workday_activities` lists recorded activities. `my_workday_options` supplies current transitions and paginated type/project catalogs; follow offsets until the required option is found.
+2. Read a day with `my_workday_summary` and an ISO date; send `year` and `month` together for a monthly query. A null `workdayId` means no recorded workday, not a closed workday. `my_workday_activities` lists recorded activities. `my_workday_options` supplies current transitions and paginated type/project catalogs; follow offsets until the required option is found.
 
    For “how much have I worked today?”, use `requestedDay.hours` for exactly the requested local date. The top-level state can describe a pending earlier workday, and `month.days` contains closed days only. Use `recordedWorkHours` for recorded work activity. Show `adjustmentWorkHours` with its sign and use the returned `countedWorkHours` as the computable total. It already includes the adjustment, so never add the adjustment to it again. `targetWorkHours` (legacy `workHours`) is the calendar target, and `leaveHours` (legacy `nonWorkHours`) is time off. Neither is recorded work.
 

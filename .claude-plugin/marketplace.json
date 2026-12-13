@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "tweem",
-      "source": "./",
+      "source": "./plugins/tweem",
       "description": "Everyday HR in Tweem, just by asking: hours, absences and expenses, leave and clock-in, approvals, request follow-up, onboarding and team planning."
     }
   ]
