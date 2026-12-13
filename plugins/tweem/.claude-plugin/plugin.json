@@ -1,7 +1,7 @@
 {
   "name": "tweem",
   "displayName": "Tweem",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Everyday HR in Tweem, just by asking: hours, absences and expenses, leave and clock-in, approvals, request follow-up, onboarding and team planning, connected to your Tweem account.",
   "author": {
     "name": "Tweem",
@@ -22,7 +22,7 @@
     "fichaje",
     "vacaciones"
   ],
-  "icon": "./assets/tweem-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/TweemHR/tweem-claude-plugin#readme",
   "supportUrl": "https://tweem.com/tweem-contact",
   "privacyPolicyUrl": "https://tweem.com/legal/privacy-policy",

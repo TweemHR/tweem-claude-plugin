@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4 — 2026-12-13
+
+- Plugin moved to `plugins/tweem/` so the directory submission contains only
+  the plugin; repository tooling (`scripts/`, shared `references/`, CI) stays
+  at the root. The marketplace source is now `./plugins/tweem`.
+- Icon moved to `.claude-plugin/icon.png`, the directory's default location.
+- my-workday wording adjusted ("send `year` and `month`").
+
 ## 1.0.3 — 2026-12-13
 
 Aligned with the current Tweem ChatGPT plugin (`main` 60fa27a):

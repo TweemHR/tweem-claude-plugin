@@ -20,4 +20,5 @@ jobs:
       - name: Claude plugin validate
         run: |
           npm install -g @anthropic-ai/claude-code@2.1.345
-          claude plugin validate . --strict
+          claude plugin validate plugins/tweem --strict
+          claude plugin validate .
