@@ -7,6 +7,8 @@ description: Check your own Tweem leave balance and holiday requests, request da
 
 Apply [Language and business context](references/language-and-business-context.md).
 
+Show every hour duration (worked, target, adjustment, extra, leave and balance hours) as `H:mm`, as Tweem does: whole minutes rounded from the full-precision value, no leading zero (`157.4833333` → `157:29`). Convert only final figures, use decimal hours only if asked, and keep days in days.
+
 Keep this workflow for own holiday balance, holiday requests and requesting or
 cancelling days off. Other procedure/document status queries follow
 [Request routing](references/request-routing.md); assigned decisions belong to approvals.

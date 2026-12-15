@@ -7,6 +7,8 @@ description: Query, preview, apply or delete worker planning, shifts, projects, 
 
 Apply [Language and business context](references/language-and-business-context.md).
 
+Show every hour duration (worked, target, adjustment, extra, leave and balance hours) as `H:mm`, as Tweem does: whole minutes rounded from the full-precision value, no leading zero (`157.4833333` → `157:29`). Convert only final figures, use decimal hours only if asked, and keep days in days.
+
 When resolving a worker population with `planning_employee_search`, send `search.enabled: "true"` by default. Use `search.enabled: "false"` only for disabled workers or `search.enabled: "all"` to include both when explicitly requested. These strings use current worker status, including for historical dates; do not send `"active"` or `"enabled"`. Keep filters when following pages. Queries and mutations with explicitly confirmed `employeeIds` retain their existing permissions and validation; never silently drop or substitute an explicitly selected worker.
 
 1. Get `my_admin_contexts` and reuse the offered, selected `contextId`. Ask only for ambiguity, a requested change or an invalid context; the server determines company and permissions.
