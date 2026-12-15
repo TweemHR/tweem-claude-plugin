@@ -115,24 +115,37 @@ this repository.
 - Raise `version` in `plugins/tweem/.claude-plugin/plugin.json` with every
   release and note it in `CHANGELOG.md`.
 
-### Trying changes against stage
+### Trying changes against stage or dev
 
 The directory reads `plugins/tweem` from `main`, so test changes before they
 reach `main`. `scripts/make-dev-plugin.py` builds a copy of the plugin called
-`tweem-dev`, with its MCP server `tweem-stage` pointing to
-`https://mcp.stage.tweem.com/mcp` (sign-in against the `worktime-dev` realm).
-The build goes to `dev/build/`, which git ignores, and it can be installed next
-to the published plugin without clashing.
+`tweem-dev` that points to a non-production Tweem environment. The build goes
+to `dev/build/`, which git ignores, and it can be installed next to the
+published plugin without clashing.
+
+| Environment | Build command | MCP server | MCP name in Claude | Sign-in |
+| --- | --- | --- | --- | --- |
+| Production | (the published plugin) | `https://mcp.tweem.com/mcp` | `tweem` | `id.tweem.com`, realm `worktime` |
+| Stage | `make-dev-plugin.py` (default) | `https://mcp.stage.tweem.com/mcp` | `tweem-stage` | `id-dev.tweem.com`, realm `worktime-dev` |
+| Dev | `make-dev-plugin.py --env dev` | `https://mcp.dev.tweem.com/mcp` | `tweem-dev-env` | `id-dev.tweem.com`, realm `worktime-dev` |
+
+Stage and dev share the same identity server, so both show the `worktime-dev`
+sign-in page; user accounts may differ between them. The dev server is called
+`tweem-dev-env` so it is not confused with the `tweem-dev` plugin.
 
 ```bash
-python3 scripts/make-dev-plugin.py
+python3 scripts/make-dev-plugin.py            # stage
+python3 scripts/make-dev-plugin.py --env dev  # dev
 claude --plugin-dir dev/build/tweem-dev
 ```
 
-To keep it installed instead, add `./dev/build` as a marketplace in Claude
-Code, install `tweem-dev@tweem-dev`, and update that marketplace after each
-rebuild. In Claude Code the skills show as `tweem-dev:<skill>`. Use
-`--url` to point the build at another server (for example a local one).
+The display name shows the environment ("Tweem (stage)", "Tweem (dev)"). To
+keep it installed instead, add `./dev/build` as a marketplace in Claude Code,
+install `tweem-dev@tweem-dev`, and update that marketplace after each rebuild.
+In Claude Code the skills show as `tweem-dev:<skill>`. `--url` points the build
+at any other server and names it after the address (for example
+`--url http://localhost:8080/mcp` gives `tweem-localhost`); `--label` sets the
+name explicitly.
 
 ### Releasing
 
