@@ -7,3 +7,6 @@ __pycache__/
 dist/
 .env
 .env.*
+
+# Local development build (scripts/make-dev-plugin.py)
+dev/build/

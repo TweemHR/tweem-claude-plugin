@@ -73,11 +73,12 @@ declaration. It runs no local code, hooks or scripts on your machine.
   Tweem. Claude sends the requests you make, and the data needed to answer
   them, to this server; the server returns data from your Tweem company.
 - **Sign-in**: OAuth 2.1 with PKCE against Tweem's identity server
-  (`https://id.tweem.com/auth/realms/worktime`). The Claude apps use the Tweem
-  connector from the Claude directory. Claude Code uses the public client
-  `tweem-claude-plugin` (no client secret) and receives the sign-in on
+  (`https://id.tweem.com/auth/realms/worktime`) with the public client
+  `tweem-claude-plugin` (no client secret). In the Claude apps the sign-in
+  returns to Claude; in Claude Code it returns to
   `http://localhost:47823/callback`, so that port must be free while you sign
-  in. Claude requests the `mcp:tools` scope plus `offline_access` to stay
+  in. The Tweem connector added on its own from the Claude directory uses a
+  separate client held by Anthropic. Claude requests the `mcp:tools` scope plus `offline_access` to stay
   signed in; a session unused for 10 days asks you to sign in again. No
   passwords or tokens are stored in this repository or in the plugin.
 - **Writes**: actions that change data (clocking in, leave requests, approvals,
@@ -108,11 +109,40 @@ this repository.
 
   ```bash
   python3 scripts/validate.py
-  claude plugin validate . --strict
+  claude plugin validate plugins/tweem --strict
   ```
 
-- Raise `version` in `.claude-plugin/plugin.json` with every release and note
-  it in `CHANGELOG.md`.
+- Raise `version` in `plugins/tweem/.claude-plugin/plugin.json` with every
+  release and note it in `CHANGELOG.md`.
+
+### Trying changes against stage
+
+The directory reads `plugins/tweem` from `main`, so test changes before they
+reach `main`. `scripts/make-dev-plugin.py` builds a copy of the plugin called
+`tweem-dev`, with its MCP server `tweem-stage` pointing to
+`https://mcp.stage.tweem.com/mcp` (sign-in against the `worktime-dev` realm).
+The build goes to `dev/build/`, which git ignores, and it can be installed next
+to the published plugin without clashing.
+
+```bash
+python3 scripts/make-dev-plugin.py
+claude --plugin-dir dev/build/tweem-dev
+```
+
+To keep it installed instead, add `./dev/build` as a marketplace in Claude
+Code, install `tweem-dev@tweem-dev`, and update that marketplace after each
+rebuild. In Claude Code the skills show as `tweem-dev:<skill>`. Use
+`--url` to point the build at another server (for example a local one).
+
+### Releasing
+
+1. Work on a branch; build the dev plugin and try the change against stage.
+2. Open a pull request to `main`. The `validate` check must pass; `main` is
+   protected and only changes through pull requests.
+3. Raise the version and update `CHANGELOG.md` in the same pull request.
+4. After the merge the directory scans the new commit within minutes. New
+   versions are not published automatically: once the scan passes, check it
+   and choose Publish in the directory portal.
 
 The skills are ported from the Tweem ChatGPT plugin (1.2.0) and keep its tool
 contracts; only host-specific packaging, links and skill descriptions changed.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (repository only, plugin unchanged)
+
+- `scripts/make-dev-plugin.py` builds `tweem-dev`, a copy of the plugin that
+  uses the stage MCP server, for trying changes before they reach `main`.
+- README: development, stage and release steps; sign-in section corrected
+  (the plugin signs in with `tweem-claude-plugin` in the Claude apps too).
+
 ## 1.0.5 — 2026-12-13
 
 - Directory policy: plugin text no longer contains web addresses, slash
