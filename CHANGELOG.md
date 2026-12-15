@@ -2,6 +2,9 @@
 
 ## Unreleased (repository only, plugin unchanged)
 
+- `make-dev-plugin.py --env dev` for Tweem dev (`tweem-dev-env`); with `--url`
+  the server is named after the address instead of `custom`. README lists the
+  production, stage and dev servers and their sign-in.
 - `scripts/make-dev-plugin.py` builds `tweem-dev`, a copy of the plugin that
   uses the stage MCP server, for trying changes before they reach `main`.
 - README: development, stage and release steps; sign-in section corrected
