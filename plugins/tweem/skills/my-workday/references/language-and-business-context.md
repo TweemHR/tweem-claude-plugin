@@ -93,3 +93,20 @@ results, permission failures and recovery messages.
   actionable records regardless of another person's worker status; they do not
   accept this population filter. Do not hide pending work or add unsupported
   arguments to these tools.
+
+## Duration display
+
+- Show every duration the server returns in decimal hours (worked, target,
+  counted, adjustment, leave, overtime and balance hours) as `H:mm`, the format
+  Tweem uses in its interface and reports, in every response language:
+  `157.4833333` becomes `157:29` and `8.4166667` becomes `8:25`. Hours have no
+  leading zero and are not capped at 24, minutes always have two digits, and
+  negative values keep their sign (`-1:15`).
+- Convert from the full-precision value: total minutes = hours × 60 rounded to
+  the nearest whole minute (half a minute rounds up), then split into hours and
+  minutes. Do sums, differences and averages on full-precision values or use
+  the server's totals, and convert only the final figure; never add rounded
+  `H:mm` values.
+- Show a non-zero duration under half a minute in seconds (`7 s`), not `0:00`.
+- Use decimal hours only when the user asks for them, and label them as decimal
+  hours. Values sent to tools keep their structured form.

@@ -7,6 +7,8 @@ description: Check your own workday and activities in Tweem, clock in, start or 
 
 Apply [Language and business context](references/language-and-business-context.md).
 
+Show every hour duration (worked, target, adjustment, extra, leave and balance hours) as `H:mm`, as Tweem does: whole minutes rounded from the full-precision value, no leading zero (`157.4833333` → `157:29`). Convert only final figures, use decimal hours only if asked, and keep days in days.
+
 1. Call `my_contexts` and reuse the conversation's selected `contextId`. Ask only when several contexts are possible, the user requests a change, or the server invalidates it. The server determines effective permissions.
 2. Read a day with `my_workday_summary` and an ISO date; send `year` and `month` together for a monthly query. A null `workdayId` means no recorded workday, not a closed workday. `my_workday_activities` lists recorded activities. `my_workday_options` supplies current transitions and paginated type/project catalogs; follow offsets until the required option is found.
 

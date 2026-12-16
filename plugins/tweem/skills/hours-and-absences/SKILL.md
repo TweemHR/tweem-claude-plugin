@@ -7,6 +7,8 @@ description: Analyse workforce working hours, workdays, absences, holidays and l
 
 Apply [Language and business context](references/language-and-business-context.md).
 
+Show every hour duration (worked, target, adjustment, extra, leave and balance hours) as `H:mm`, as Tweem does: whole minutes rounded from the full-precision value, no leading zero (`157.4833333` → `157:29`). Convert only final figures, use decimal hours only if asked, and keep days in days.
+
 For worker populations, default to currently enabled workers. Send `{"enabled":"true"}` in `search.selection` when resolving people and in `criteria.selection` (or the top-level `selection` for balances) when reading their data. Use `{"enabled":"all"}` only when the user explicitly includes disabled workers, and `{"enabled":"false"}` for disabled workers only. These are strings: never send booleans or the values `"enabled"` or `"active"`. Keep the same population across searches, summaries, details and pages; never remove disabled workers from a page after computing an unfiltered total. The filter uses current worker status, including for historical periods; say which population was used. If a specifically requested worker is not found, clarify before expanding to disabled workers.
 
 1. Get `my_admin_contexts`, select an offered context and reuse its `contextId`. Ask only for ambiguity, a requested change or an invalid context. The server determines company and permissions. Resolve period, population and grouping before querying; clarify anything that changes the report's meaning.
