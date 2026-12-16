@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased (repository only, plugin unchanged)
+## 1.0.6 — 2026-12-16
+
+- Durations in hours are shown as `H:mm`, as in Tweem's interface and reports:
+  whole minutes rounded from the full-precision value, no leading zero
+  (`157.4833333` → `157:29`), negative values keep their sign, sums are done
+  before rounding, and decimal hours only when asked. Days stay in days.
+  The rule is stated in the SKILL.md of hours-and-absences, my-workday,
+  my-time-off and work-planning, and in full under "Duration display" in the
+  language and business context reference.
+
+Repository only (no change to the plugin):
 
 - `make-dev-plugin.py --env dev` for Tweem dev (`tweem-dev-env`); with `--url`
   the server is named after the address instead of `custom`. README lists the
